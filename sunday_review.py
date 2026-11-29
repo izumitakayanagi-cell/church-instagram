@@ -82,6 +82,8 @@ class Review:
                       "approved": False}
             for lang in LANGS:
                 cand = [i for i, x in enumerate(self.s["sermons"]) if x["lang"] == lang]
+                if not cand:  # その言語の説教がなければ、もう一方の説教から訳して作る
+                    cand = list(range(len(self.s["sermons"])))
                 self.s[lang] = {"sermon": cand[0] if cand else None, "caption": "", "photos": [], "skip": False}
         self.save()
 
