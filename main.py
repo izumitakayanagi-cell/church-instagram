@@ -51,8 +51,9 @@ def upcoming_events(events: list[dict], post_date: date, days: int = 14) -> list
     return out
 
 
-def post_dir(d: date, lang: str) -> str:
-    return os.path.join(ROOT, "posts", f"{d.isoformat()}-{lang}")
+def post_dir(d: date, lang: str, folder: str | None = None) -> str:
+    # folder：行事の宣伝など、画像と文章を用意済みの臨時投稿（posts/<folder>）
+    return os.path.join(ROOT, "posts", folder) if folder else os.path.join(ROOT, "posts", f"{d.isoformat()}-{lang}")
 
 
 def _matches(entry: dict, d: date) -> bool:
@@ -65,7 +66,7 @@ def find_slot(config: dict, post_date: date, lang: str) -> dict:
     entries = config.get("schedule", [])
     # 日付指定（臨時・予約投稿）を曜日指定より優先する
     for s in sorted(entries, key=lambda e: 0 if e.get("date") else 1):
-        if _matches(s, post_date) and s["lang"] == lang:
+        if _matches(s, post_date) and s["lang"] == lang and not s.get("folder"):  # 用意済みの臨時投稿は別扱い
             return s
     # 予定外の日に手動で実行したときは「今週のみことば」として作る
     print(f"{post_date} の {lang} 投稿は予定外のため、臨時投稿（今週のみことば）として作成します。")
@@ -90,8 +91,8 @@ def _slot_dt(s: dict, d: date) -> datetime:
     return datetime(d.year, d.month, d.day, hh, mm, tzinfo=JST)
 
 
-def _is_published(d: date, lang: str) -> bool:
-    meta_path = os.path.join(post_dir(d, lang), "meta.json")
+def _is_published(d: date, lang: str, folder: str | None = None) -> bool:
+    meta_path = os.path.join(post_dir(d, lang, folder), "meta.json")
     if not os.path.exists(meta_path):
         return False
     with open(meta_path, encoding="utf-8") as f:
@@ -123,11 +124,11 @@ def upcoming_slots(config: dict, now: datetime, lead: timedelta = LEAD) -> list[
         for s in sorted(config.get("schedule", []), key=lambda e: 0 if e.get("date") else 1):
             if not _matches(s, d):
                 continue
-            key = (d.isoformat(), s["lang"])
+            key = (d.isoformat(), s["lang"], s.get("folder", ""))
             if key in found:
                 continue
             t = _slot_dt(s, d)
-            if t - lead <= now <= t + GRACE and not _is_published(d, s["lang"]):
+            if t - lead <= now <= t + GRACE and not _is_published(d, s["lang"], s.get("folder")):
                 found[key] = (t, s)
     return sorted(found.values(), key=lambda x: (x[0], x[1]["lang"] != "ja"))
 
@@ -137,7 +138,7 @@ def due_slots(config: dict, now: datetime) -> list[dict]:
     today = now.date()
     out = []
     for s in config.get("schedule", []):
-        if not _matches(s, today):
+        if s.get("folder") or not _matches(s, today):
             continue
         slot_dt = _slot_dt(s, today)
         if slot_dt - timedelta(minutes=5) <= now <= slot_dt + _grace(s):
@@ -217,10 +218,10 @@ def cmd_prepare(post_date: date, lang: str, skip_ai: bool, remake: bool = False)
     print(f"作成しました: {out}\n背景: {bg}\n---\n{caption}\n---")
 
 
-def cmd_publish(post_date: date, lang: str) -> None:
+def cmd_publish(post_date: date, lang: str, folder: str | None = None) -> None:
     from autopost import instagram
 
-    out = post_dir(post_date, lang)
+    out = post_dir(post_date, lang, folder)
     meta_path = os.path.join(out, "meta.json")
     if not os.path.exists(meta_path):
         print(f"{out} に投稿データがありません。スキップします。")
@@ -310,7 +311,7 @@ def _relay() -> None:
 
 
 def _publish_slot(t: datetime, s: dict) -> None:
-    d, lang = t.date(), s["lang"]
+    d, lang, folder = t.date(), s["lang"], s.get("folder")
     if s["theme"] == "selftest":
         _sync()
         st = _selftest() or {}
@@ -324,14 +325,15 @@ def _publish_slot(t: datetime, s: dict) -> None:
     for attempt in range(1, 4):
         try:
             _sync()
-            if _is_published(d, lang):
+            if _is_published(d, lang, folder):
                 print(f"{d} {lang} は投稿済みです。")
                 return
-            cmd_prepare(d, lang, skip_ai=False)  # 作成済みなら何もしない
-            _save("投稿を作成")
+            if not folder:  # 用意済みの臨時投稿は作成しない
+                cmd_prepare(d, lang, skip_ai=False)  # 作成済みなら何もしない
+                _save("投稿を作成")
             sha = _git("rev-parse", "HEAD").stdout.strip()
             os.environ["IMAGE_BASE_URL"] = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/{sha}"
-            cmd_publish(d, lang)
+            cmd_publish(d, lang, folder)
             _save("投稿結果を記録")
             return
         except Exception as e:  # 一時的なエラーに備えて少し待って再試行
@@ -353,19 +355,19 @@ def cmd_scheduler() -> None:
     start = _now()
     st = _selftest()
     deadline = start + (timedelta(minutes=st["budget_min"]) if st and st.get("budget_min") else JOB_BUDGET)
-    handled: set[tuple[str, str]] = set()
+    handled: set[tuple[str, str, str]] = set()
     while True:
         _sync()
         slots = [(t, s) for t, s in upcoming_slots(config, _now())
-                 if (t.date().isoformat(), s["lang"]) not in handled]
+                 if (t.date().isoformat(), s["lang"], s.get("folder", "")) not in handled]
         if not slots:
             print(f"{_now():%m/%d %H:%M} 現在、これから投稿する予定（70分以内）はありません。")
             return
         t, s = slots[0]
-        key = (t.date().isoformat(), s["lang"])
+        key = (t.date().isoformat(), s["lang"], s.get("folder", ""))
         print(f"次の予定: {t:%m/%d(%a) %H:%M} {s['lang']}（{s['theme']}）")
         # 文章と画像は早めに作っておく（AIの混雑などで失敗しても、予定時刻にもう一度試す）
-        if s["theme"] not in ("report", "selftest"):
+        if s["theme"] not in ("report", "selftest") and not s.get("folder"):
             try:
                 cmd_prepare(t.date(), s["lang"], skip_ai=False)
                 _save("投稿を作成")
@@ -406,10 +408,10 @@ def cmd_check_missed() -> None:
             if not _matches(s, d):
                 continue
             slot_dt = _slot_dt(s, d)
-            key = f"{d.isoformat()} {s['time']} {s['lang']}"
+            key = f"{d.isoformat()} {s['time']} {s['lang']}" + (f" {s['folder']}" if s.get("folder") else "")
             if now <= slot_dt + _grace(s) or key in reported:
                 continue
-            meta_path = os.path.join(post_dir(d, s["lang"]), "meta.json")
+            meta_path = os.path.join(post_dir(d, s["lang"], s.get("folder")), "meta.json")
             published = None
             if os.path.exists(meta_path):
                 with open(meta_path, encoding="utf-8") as f:
@@ -422,7 +424,7 @@ def cmd_check_missed() -> None:
     lang_name = {"ja": "日本語", "en": "英語"}
     lines = ["次の予定の投稿が、時間内に行われませんでした。", ""]
     for k in new:
-        d, t, lang = k.split()
+        d, t, lang = k.split()[:3]
         lines.append(f"- {d} {t} {lang_name.get(lang, lang)}")
     lines += ["", "考えられる原因：Google Cloud Scheduler からの起動が届かなかった（GitHub のトークンの期限切れなど）、またはエラーで止まった。",
               "Actions タブで、その時間帯の実行結果を確認してください。"]

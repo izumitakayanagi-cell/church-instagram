@@ -22,6 +22,9 @@ schedule:
   # --- 臨時投稿（1回だけ） ---
   - { date: "2026-11-19", time: "18:00", lang: ja, theme: midweek }
   - { date: "2026-11-19", time: "18:00", lang: en, theme: midweek }
+  # --- 用意済みの画像と文章をそのまま投稿（posts/<folder> の中身を使う） ---
+  - { date: "2026-12-05", time: "20:00", lang: ja, theme: event, folder: 2026-12-05-retreat-ja }   # クリスマス修養会の案内
+  - { date: "2026-12-05", time: "21:00", lang: en, theme: event, folder: 2026-12-05-retreat-en }
 
 # ===== 言語ごとの設定 =====
 languages:
