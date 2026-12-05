@@ -1,9 +1,11 @@
 # ===== 投稿に使う聖句リスト =====
 # 聖句の本文はAIに書かせず、必ずこのリストから引用します（誤引用を防ぐため）。
 # 日本語：口語訳（1955年、著作権保護期間満了）
+#   本文は CrossWire の公開データ（JapKougo、1954/1955年版・Public Domain）から取得。詩篇の表題は除き、節の途中で切れる「」は閉じています。
 # 英語　：English Standard Version（ESV）
 #   ESV® Bible © 2001 by Crossway。教会の掲示物・SNSなど非売品での引用は、引用の後に「(ESV)」を付ければ許可不要
 #   （Crossway の引用規定、合計500節まで）。章節の後ろに (ESV) を自動で付けます。https://www.esv.org/ で本文を確認してください。
+#   本文は Bible Gateway の ESV から取得（見出しは除外。文末の「,」「;」「:」は「.」に置き換え）。
 # 教会で使用している聖書と照合し、必要に応じて差し替え・追加してください。
 # 他の訳（新改訳・新共同訳・ESV・NIV など）を使う場合は各出版社の引用規定を確認してください。
 # 使用履歴は state/history.json に記録され、言語ごとに最近使っていない聖句から順に選ばれます。
@@ -32,3 +34,478 @@
   text: 愛は寛容であり、愛は情深い。また、ねたむことをしない。愛は高ぶらない、誇らない、
   ref_en: 1 Corinthians 13:4
   text_en: Love is patient and kind; love does not envy or boast; it is not arrogant
+
+- ref: 創世記 1章1節
+  text: "はじめに神は天と地とを創造された。"
+  ref_en: Genesis 1:1
+  text_en: "In the beginning, God created the heavens and the earth."
+
+- ref: 創世記 28章15節
+  text: "わたしはあなたと共にいて、あなたがどこへ行くにもあなたを守り、あなたをこの地に連れ帰るであろう。わたしは決してあなたを捨てず、あなたに語った事を行うであろう。"
+  ref_en: Genesis 28:15
+  text_en: "Behold, I am with you and will keep you wherever you go, and will bring you back to this land. For I will not leave you until I have done what I have promised you."
+
+- ref: 出エジプト記 14章14節
+  text: "主があなたがたのために戦われるから、あなたがたは黙していなさい。"
+  ref_en: Exodus 14:14
+  text_en: "The LORD will fight for you, and you have only to be silent."
+
+- ref: 民数記 6章24節
+  text: "願わくは主があなたを祝福し、あなたを守られるように。"
+  ref_en: Numbers 6:24
+  text_en: "The LORD bless you and keep you."
+
+- ref: 申命記 31章6節
+  text: "あなたがたは強く、かつ勇ましくなければならない。彼らを恐れ、おののいてはならない。あなたの神、主があなたと共に行かれるからである。主は決してあなたを見放さず、またあなたを見捨てられないであろう。"
+  ref_en: Deuteronomy 31:6
+  text_en: "Be strong and courageous. Do not fear or be in dread of them, for it is the LORD your God who goes with you. He will not leave you or forsake you."
+
+- ref: 申命記 31章8節
+  text: "主はみずからあなたに先立って行き、またあなたと共におり、あなたを見放さず、見捨てられないであろう。恐れてはならない、おののいてはならない。"
+  ref_en: Deuteronomy 31:8
+  text_en: "It is the LORD who goes before you. He will be with you; he will not leave you or forsake you. Do not fear or be dismayed."
+
+- ref: ヨシュア記 1章9節
+  text: "わたしはあなたに命じたではないか。強く、また雄々しくあれ。あなたがどこへ行くにも、あなたの神、主が共におられるゆえ、恐れてはならない、おののいてはならない。"
+  ref_en: Joshua 1:9
+  text_en: "Have I not commanded you? Be strong and courageous. Do not be frightened, and do not be dismayed, for the LORD your God is with you wherever you go."
+
+- ref: サムエル記上 16章7節
+  text: "しかし主はサムエルに言われた、「顔かたちや身のたけを見てはならない。わたしはすでにその人を捨てた。わたしが見るところは人とは異なる。人は外の顔かたちを見、主は心を見る」。"
+  ref_en: 1 Samuel 16:7
+  text_en: "But the LORD said to Samuel, “Do not look on his appearance or on the height of his stature, because I have rejected him. For the LORD sees not as man sees: man looks on the outward appearance, but the LORD looks on the heart.”"
+
+- ref: 詩篇 16篇11節
+  text: "あなたはいのちの道をわたしに示される。あなたの前には満ちあふれる喜びがあり、あなたの右には、とこしえにもろもろの楽しみがある。"
+  ref_en: Psalm 16:11
+  text_en: "You make known to me the path of life; in your presence there is fullness of joy; at your right hand are pleasures forevermore."
+
+- ref: 詩篇 18篇2節
+  text: "主はわが岩、わが城、わたしを救う者、わが神、わが寄り頼む岩、わが盾、わが救の角、わが高きやぐらです。"
+  ref_en: Psalm 18:2
+  text_en: "The LORD is my rock and my fortress and my deliverer, my God, my rock, in whom I take refuge, my shield, and the horn of my salvation, my stronghold."
+
+- ref: 詩篇 23篇4節
+  text: "たといわたしは死の陰の谷を歩むとも、わざわいを恐れません。あなたがわたしと共におられるからです。あなたのむちと、あなたのつえはわたしを慰めます。"
+  ref_en: Psalm 23:4
+  text_en: "Even though I walk through the valley of the shadow of death, I will fear no evil, for you are with me; your rod and your staff, they comfort me."
+
+- ref: 詩篇 27篇1節
+  text: "主はわたしの光、わたしの救だ、わたしはだれを恐れよう。主はわたしの命のとりでだ。わたしはだれをおじ恐れよう。"
+  ref_en: Psalm 27:1
+  text_en: "The LORD is my light and my salvation; whom shall I fear? The LORD is the stronghold of my life; of whom shall I be afraid?"
+
+- ref: 詩篇 34篇8節
+  text: "主の恵みふかきことを味わい知れ、主に寄り頼む人はさいわいである。"
+  ref_en: Psalm 34:8
+  text_en: "Oh, taste and see that the LORD is good! Blessed is the man who takes refuge in him!"
+
+- ref: 詩篇 34篇18節
+  text: "主は心の砕けた者に近く、たましいの悔いくずおれた者を救われる。"
+  ref_en: Psalm 34:18
+  text_en: "The LORD is near to the brokenhearted and saves the crushed in spirit."
+
+- ref: 詩篇 37篇4節
+  text: "主によって喜びをなせ。主はあなたの心の願いをかなえられる。"
+  ref_en: Psalm 37:4
+  text_en: "Delight yourself in the LORD, and he will give you the desires of your heart."
+
+- ref: 詩篇 46篇1節
+  text: "神はわれらの避け所また力である。悩める時のいと近き助けである。"
+  ref_en: Psalm 46:1
+  text_en: "God is our refuge and strength, a very present help in trouble."
+
+- ref: 詩篇 46篇10節
+  text: "「静まって、わたしこそ神であることを知れ。わたしはもろもろの国民のうちにあがめられ、全地にあがめられる」。"
+  ref_en: Psalm 46:10
+  text_en: "“Be still, and know that I am God. I will be exalted among the nations, I will be exalted in the earth!”"
+
+- ref: 詩篇 55篇22節
+  text: "あなたの荷を主にゆだねよ。主はあなたをささえられる。主は正しい人の動かされるのを決してゆるされない。"
+  ref_en: Psalm 55:22
+  text_en: "Cast your burden on the LORD, and he will sustain you; he will never permit the righteous to be moved."
+
+- ref: 詩篇 56篇3節
+  text: "わたしが恐れるときは、あなたに寄り頼みます。"
+  ref_en: Psalm 56:3
+  text_en: "When I am afraid, I put my trust in you."
+
+- ref: 詩篇 62篇1節
+  text: "わが魂はもだしてただ神をまつ。わが救は神から来る。"
+  ref_en: Psalm 62:1
+  text_en: "For God alone my soul waits in silence; from him comes my salvation."
+
+- ref: 詩篇 73篇26節
+  text: "わが身とわが心とは衰える。しかし神はとこしえにわが心の力、わが嗣業である。"
+  ref_en: Psalm 73:26
+  text_en: "My flesh and my heart may fail, but God is the strength of my heart and my portion forever."
+
+- ref: 詩篇 145篇18節
+  text: "すべて主を呼ぶ者、誠をもって主を呼ぶ者に主は近いのです。"
+  ref_en: Psalm 145:18
+  text_en: "The LORD is near to all who call on him, to all who call on him in truth."
+
+- ref: 詩篇 103篇2節
+  text: "わがたましいよ、主をほめよ。そのすべてのめぐみを心にとめよ。"
+  ref_en: Psalm 103:2
+  text_en: "Bless the LORD, O my soul, and forget not all his benefits."
+
+- ref: 詩篇 118篇24節
+  text: "これは主が設けられた日であって、われらはこの日に喜び楽しむであろう。"
+  ref_en: Psalm 118:24
+  text_en: "This is the day that the LORD has made; let us rejoice and be glad in it."
+
+- ref: 詩篇 119篇105節
+  text: "あなたのみ言葉はわが足のともしび、わが道の光です。"
+  ref_en: Psalm 119:105
+  text_en: "Your word is a lamp to my feet and a light to my path."
+
+- ref: 詩篇 121篇2節
+  text: "わが助けは、天と地を造られた主から来る。"
+  ref_en: Psalm 121:2
+  text_en: "My help comes from the LORD, who made heaven and earth."
+
+- ref: 詩篇 127篇1節
+  text: "主が家を建てられるのでなければ、建てる者の勤労はむなしい。主が町を守られるのでなければ、守る者のさめているのはむなしい。"
+  ref_en: Psalm 127:1
+  text_en: "Unless the LORD builds the house, those who build it labor in vain. Unless the LORD watches over the city, the watchman stays awake in vain."
+
+- ref: 詩篇 30篇5節
+  text: "その怒りはただつかのまで、その恵みはいのちのかぎり長いからである。夜はよもすがら泣きかなしんでも、朝と共に喜びが来る。"
+  ref_en: Psalm 30:5
+  text_en: "For his anger is but for a moment, and his favor is for a lifetime. Weeping may tarry for the night, but joy comes with the morning."
+
+- ref: 詩篇 147篇3節
+  text: "主は心の打ち砕かれた者をいやし、その傷を包まれる。"
+  ref_en: Psalm 147:3
+  text_en: "He heals the brokenhearted and binds up their wounds."
+
+- ref: 箴言 3章5節
+  text: "心をつくして主に信頼せよ、自分の知識にたよってはならない。"
+  ref_en: Proverbs 3:5
+  text_en: "Trust in the LORD with all your heart, and do not lean on your own understanding."
+
+- ref: 箴言 16章3節
+  text: "あなたのなすべき事を主にゆだねよ、そうすれば、あなたの計るところは必ず成る。"
+  ref_en: Proverbs 16:3
+  text_en: "Commit your work to the LORD, and your plans will be established."
+
+- ref: 箴言 16章9節
+  text: "人は心に自分の道を考え計る、しかし、その歩みを導く者は主である。"
+  ref_en: Proverbs 16:9
+  text_en: "The heart of man plans his way, but the LORD establishes his steps."
+
+- ref: 箴言 17章17節
+  text: "友はいずれの時にも愛する、兄弟はなやみの時のために生れる。"
+  ref_en: Proverbs 17:17
+  text_en: "A friend loves at all times, and a brother is born for adversity."
+
+- ref: 伝道の書 3章1節
+  text: "天が下のすべての事には季節があり、すべてのわざには時がある。"
+  ref_en: Ecclesiastes 3:1
+  text_en: "For everything there is a season, and a time for every matter under heaven."
+
+- ref: イザヤ書 7章14節
+  text: "それゆえ、主はみずから一つのしるしをあなたがたに与えられる。見よ、おとめがみごもって男の子を産む。その名はインマヌエルととなえられる。"
+  ref_en: Isaiah 7:14
+  text_en: "Therefore the Lord himself will give you a sign. Behold, the virgin shall conceive and bear a son, and shall call his name Immanuel."
+
+- ref: イザヤ書 9章6節
+  text: "ひとりのみどりごがわれわれのために生れた、ひとりの男の子がわれわれに与えられた。まつりごとはその肩にあり、その名は、「霊妙なる議士、大能の神、とこしえの父、平和の君」ととなえられる。"
+  ref_en: Isaiah 9:6
+  text_en: "For to us a child is born, to us a son is given; and the government shall be upon his shoulder, and his name shall be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace."
+
+- ref: イザヤ書 26章3節
+  text: "あなたは全き平安をもってこころざしの堅固なものを守られる。彼はあなたに信頼しているからである。"
+  ref_en: Isaiah 26:3
+  text_en: "You keep him in perfect peace whose mind is stayed on you, because he trusts in you."
+
+- ref: イザヤ書 40章8節
+  text: "草は枯れ、花はしぼむ。しかし、われわれの神の言葉はとこしえに変ることはない。"
+  ref_en: Isaiah 40:8
+  text_en: "The grass withers, the flower fades, but the word of our God will stand forever."
+
+- ref: イザヤ書 40章31節
+  text: "しかし主を待ち望む者は新たなる力を得、わしのように翼をはって、のぼることができる。走っても疲れることなく、歩いても弱ることはない。"
+  ref_en: Isaiah 40:31
+  text_en: "But they who wait for the LORD shall renew their strength; they shall mount up with wings like eagles; they shall run and not be weary; they shall walk and not faint."
+
+- ref: イザヤ書 43章1節
+  text: "ヤコブよ、あなたを創造された主はこう言われる。イスラエルよ、あなたを造られた主はいまこう言われる、「恐れるな、わたしはあなたをあがなった。わたしはあなたの名を呼んだ、あなたはわたしのものだ。」"
+  ref_en: Isaiah 43:1
+  text_en: "But now thus says the LORD, he who created you, O Jacob, he who formed you, O Israel: “Fear not, for I have redeemed you; I have called you by name, you are mine.”"
+
+- ref: イザヤ書 43章4節
+  text: "あなたはわが目に尊く、重んぜられるもの、わたしはあなたを愛するがゆえに、あなたの代りに人を与え、あなたの命の代りに民を与える。"
+  ref_en: Isaiah 43:4
+  text_en: "Because you are precious in my eyes, and honored, and I love you, I give men in return for you, peoples in exchange for your life."
+
+- ref: イザヤ書 43章19節
+  text: "見よ、わたしは新しい事をなす。やがてそれは起る、あなたがたはそれを知らないのか。わたしは荒野に道を設け、さばくに川を流れさせる。"
+  ref_en: Isaiah 43:19
+  text_en: "Behold, I am doing a new thing; now it springs forth, do you not perceive it? I will make a way in the wilderness and rivers in the desert."
+
+- ref: イザヤ書 53章5節
+  text: "しかし彼はわれわれのとがのために傷つけられ、われわれの不義のために砕かれたのだ。彼はみずから懲しめをうけて、われわれに平安を与え、その打たれた傷によって、われわれはいやされたのだ。"
+  ref_en: Isaiah 53:5
+  text_en: "But he was pierced for our transgressions; he was crushed for our iniquities; upon him was the chastisement that brought us peace, and with his wounds we are healed."
+
+- ref: イザヤ書 55章8節
+  text: "わが思いは、あなたがたの思いとは異なり、わが道は、あなたがたの道とは異なっていると主は言われる。"
+  ref_en: Isaiah 55:8
+  text_en: "For my thoughts are not your thoughts, neither are your ways my ways, declares the LORD."
+
+- ref: エレミヤ書 29章11節
+  text: "主は言われる、わたしがあなたがたに対していだいている計画はわたしが知っている。それは災を与えようというのではなく、平安を与えようとするものであり、あなたがたに将来を与え、希望を与えようとするものである。"
+  ref_en: Jeremiah 29:11
+  text_en: "For I know the plans I have for you, declares the LORD, plans for welfare and not for evil, to give you a future and a hope."
+
+- ref: エレミヤ書 31章3節
+  text: "主は遠くから彼に現れた。わたしは限りなき愛をもってあなたを愛している。それゆえ、わたしは絶えずあなたに真実をつくしてきた。"
+  ref_en: Jeremiah 31:3
+  text_en: "The LORD appeared to him from far away. I have loved you with an everlasting love; therefore I have continued my faithfulness to you."
+
+- ref: 哀歌 3章22節
+  text: "主のいつくしみは絶えることがなく、そのあわれみは尽きることがない。"
+  ref_en: Lamentations 3:22
+  text_en: "The steadfast love of the LORD never ceases; his mercies never come to an end."
+
+- ref: ミカ書 5章2節
+  text: "しかしベツレヘム・エフラタよ、あなたはユダの氏族のうちで小さい者だが、イスラエルを治める者があなたのうちからわたしのために出る。その出るのは昔から、いにしえの日からである。"
+  ref_en: Micah 5:2
+  text_en: "But you, O Bethlehem Ephrathah, who are too little to be among the clans of Judah, from you shall come forth for me one who is to be ruler in Israel, whose coming forth is from of old, from ancient days."
+
+- ref: ミカ書 6章8節
+  text: "人よ、彼はさきによい事のなんであるかをあなたに告げられた。主のあなたに求められることは、ただ公義をおこない、いつくしみを愛し、へりくだってあなたの神と共に歩むことではないか。"
+  ref_en: Micah 6:8
+  text_en: "He has told you, O man, what is good; and what does the LORD require of you but to do justice, and to love kindness, and to walk humbly with your God?"
+
+- ref: ゼパニヤ書 3章17節
+  text: "あなたの神、主はあなたのうちにいまし、勇士であって、勝利を与えられる。彼はあなたのために喜び楽しみ、その愛によってあなたを新にし、祭の日のようにあなたのために喜び呼ばわられる。"
+  ref_en: Zephaniah 3:17
+  text_en: "The LORD your God is in your midst, a mighty one who will save; he will rejoice over you with gladness; he will quiet you by his love; he will exult over you with loud singing."
+
+- ref: マタイによる福音書 1章23節
+  text: "「見よ、おとめがみごもって男の子を産むであろう。その名はインマヌエルと呼ばれるであろう」。これは、「神われらと共にいます」という意味である。"
+  ref_en: Matthew 1:23
+  text_en: "“Behold, the virgin shall conceive and bear a son, and they shall call his name Immanuel” (which means, God with us)."
+
+- ref: マタイによる福音書 5章3節
+  text: "こころの貧しい人たちは、さいわいである、天国は彼らのものである。"
+  ref_en: Matthew 5:3
+  text_en: "Blessed are the poor in spirit, for theirs is the kingdom of heaven."
+
+- ref: マタイによる福音書 5章9節
+  text: "平和をつくり出す人たちは、さいわいである、彼らは神の子と呼ばれるであろう。"
+  ref_en: Matthew 5:9
+  text_en: "Blessed are the peacemakers, for they shall be called sons of God."
+
+- ref: マタイによる福音書 5章14節
+  text: "あなたがたは、世の光である。山の上にある町は隠れることができない。"
+  ref_en: Matthew 5:14
+  text_en: "You are the light of the world. A city set on a hill cannot be hidden."
+
+- ref: マタイによる福音書 5章16節
+  text: "そのように、あなたがたの光を人々の前に輝かし、そして、人々があなたがたのよいおこないを見て、天にいますあなたがたの父をあがめるようにしなさい。"
+  ref_en: Matthew 5:16
+  text_en: "In the same way, let your light shine before others, so that they may see your good works and give glory to your Father who is in heaven."
+
+- ref: マタイによる福音書 6章33節
+  text: "まず神の国と神の義とを求めなさい。そうすれば、これらのものは、すべて添えて与えられるであろう。"
+  ref_en: Matthew 6:33
+  text_en: "But seek first the kingdom of God and his righteousness, and all these things will be added to you."
+
+- ref: マタイによる福音書 6章34節
+  text: "だから、あすのことを思いわずらうな。あすのことは、あす自身が思いわずらうであろう。一日の苦労は、その日一日だけで十分である。"
+  ref_en: Matthew 6:34
+  text_en: "Therefore do not be anxious about tomorrow, for tomorrow will be anxious for itself. Sufficient for the day is its own trouble."
+
+- ref: マタイによる福音書 7章7節
+  text: "求めよ、そうすれば、与えられるであろう。捜せ、そうすれば、見いだすであろう。門をたたけ、そうすれば、あけてもらえるであろう。"
+  ref_en: Matthew 7:7
+  text_en: "Ask, and it will be given to you; seek, and you will find; knock, and it will be opened to you."
+
+- ref: マルコによる福音書 10章27節
+  text: "イエスは彼らを見つめて言われた、「人にはできないが、神にはできる。神はなんでもできるからである」。"
+  ref_en: Mark 10:27
+  text_en: "Jesus looked at them and said, “With man it is impossible, but not with God. For all things are possible with God.”"
+
+- ref: ルカによる福音書 1章37節
+  text: "神には、なんでもできないことはありません。"
+  ref_en: Luke 1:37
+  text_en: "For nothing will be impossible with God."
+
+- ref: ルカによる福音書 2章10節
+  text: "御使は言った、「恐れるな。見よ、すべての民に与えられる大きな喜びを、あなたがたに伝える。」"
+  ref_en: Luke 2:10
+  text_en: "And the angel said to them, “Fear not, for behold, I bring you good news of great joy that will be for all the people.”"
+
+- ref: ルカによる福音書 2章11節
+  text: "きょうダビデの町に、あなたがたのために救主がお生れになった。このかたこそ主なるキリストである。"
+  ref_en: Luke 2:11
+  text_en: "For unto you is born this day in the city of David a Savior, who is Christ the Lord."
+
+- ref: ルカによる福音書 2章14節
+  text: "「いと高きところでは、神に栄光があるように、地の上では、み心にかなう人々に平和があるように」。"
+  ref_en: Luke 2:14
+  text_en: "“Glory to God in the highest, and on earth peace among those with whom he is pleased!”"
+
+- ref: ヨハネによる福音書 1章5節
+  text: "光はやみの中に輝いている。そして、やみはこれに勝たなかった。"
+  ref_en: John 1:5
+  text_en: "The light shines in the darkness, and the darkness has not overcome it."
+
+- ref: ヨハネによる福音書 1章14節
+  text: "そして言は肉体となり、わたしたちのうちに宿った。わたしたちはその栄光を見た。それは父のひとり子としての栄光であって、めぐみとまこととに満ちていた。"
+  ref_en: John 1:14
+  text_en: "And the Word became flesh and dwelt among us, and we have seen his glory, glory as of the only Son from the Father, full of grace and truth."
+
+- ref: ヨハネによる福音書 8章12節
+  text: "イエスは、また人々に語ってこう言われた、「わたしは世の光である。わたしに従って来る者は、やみのうちを歩くことがなく、命の光をもつであろう」。"
+  ref_en: John 8:12
+  text_en: "Again Jesus spoke to them, saying, “I am the light of the world. Whoever follows me will not walk in darkness, but will have the light of life.”"
+
+- ref: ヨハネによる福音書 10章11節
+  text: "わたしはよい羊飼である。よい羊飼は、羊のために命を捨てる。"
+  ref_en: John 10:11
+  text_en: "I am the good shepherd. The good shepherd lays down his life for the sheep."
+
+- ref: ヨハネによる福音書 11章25節
+  text: "イエスは彼女に言われた、「わたしはよみがえりであり、命である。わたしを信じる者は、たとい死んでも生きる。」"
+  ref_en: John 11:25
+  text_en: "Jesus said to her, “I am the resurrection and the life. Whoever believes in me, though he die, yet shall he live.”"
+
+- ref: ヨハネによる福音書 13章34節
+  text: "わたしは、新しいいましめをあなたがたに与える、互に愛し合いなさい。わたしがあなたがたを愛したように、あなたがたも互に愛し合いなさい。"
+  ref_en: John 13:34
+  text_en: "A new commandment I give to you, that you love one another: just as I have loved you, you also are to love one another."
+
+- ref: ヨハネによる福音書 14章6節
+  text: "イエスは彼に言われた、「わたしは道であり、真理であり、命である。だれでもわたしによらないでは、父のみもとに行くことはできない。」"
+  ref_en: John 14:6
+  text_en: "Jesus said to him, “I am the way, and the truth, and the life. No one comes to the Father except through me.”"
+
+- ref: ヨハネによる福音書 14章27節
+  text: "わたしは平安をあなたがたに残して行く。わたしの平安をあなたがたに与える。わたしが与えるのは、世が与えるようなものとは異なる。あなたがたは心を騒がせるな、またおじけるな。"
+  ref_en: John 14:27
+  text_en: "Peace I leave with you; my peace I give to you. Not as the world gives do I give to you. Let not your hearts be troubled, neither let them be afraid."
+
+- ref: ヨハネによる福音書 15章5節
+  text: "わたしはぶどうの木、あなたがたはその枝である。もし人がわたしにつながっており、またわたしがその人とつながっておれば、その人は実を豊かに結ぶようになる。わたしから離れては、あなたがたは何一つできないからである。"
+  ref_en: John 15:5
+  text_en: "I am the vine; you are the branches. Whoever abides in me and I in him, he it is that bears much fruit, for apart from me you can do nothing."
+
+- ref: ヨハネによる福音書 16章33節
+  text: "これらのことをあなたがたに話したのは、わたしにあって平安を得るためである。あなたがたは、この世ではなやみがある。しかし、勇気を出しなさい。わたしはすでに世に勝っている。"
+  ref_en: John 16:33
+  text_en: "I have said these things to you, that in me you may have peace. In the world you will have tribulation. But take heart; I have overcome the world."
+
+- ref: ローマ人への手紙 5章8節
+  text: "しかし、まだ罪人であった時、わたしたちのためにキリストが死んで下さったことによって、神はわたしたちに対する愛を示されたのである。"
+  ref_en: Romans 5:8
+  text_en: "But God shows his love for us in that while we were still sinners, Christ died for us."
+
+- ref: ローマ人への手紙 8章28節
+  text: "神は、神を愛する者たち、すなわち、ご計画に従って召された者たちと共に働いて、万事を益となるようにして下さることを、わたしたちは知っている。"
+  ref_en: Romans 8:28
+  text_en: "And we know that for those who love God all things work together for good, for those who are called according to his purpose."
+
+- ref: ローマ人への手紙 12章12節
+  text: "望みをいだいて喜び、患難に耐え、常に祈りなさい。"
+  ref_en: Romans 12:12
+  text_en: "Rejoice in hope, be patient in tribulation, be constant in prayer."
+
+- ref: ローマ人への手紙 15章13節
+  text: "どうか、望みの神が、信仰から来るあらゆる喜びと平安とを、あなたがたに満たし、聖霊の力によって、あなたがたを、望みにあふれさせて下さるように。"
+  ref_en: Romans 15:13
+  text_en: "May the God of hope fill you with all joy and peace in believing, so that by the power of the Holy Spirit you may abound in hope."
+
+- ref: コリント人への第一の手紙 10章13節
+  text: "あなたがたの会った試錬で、世の常でないものはない。神は真実である。あなたがたを耐えられないような試錬に会わせることはないばかりか、試錬と同時に、それに耐えられるように、のがれる道も備えて下さるのである。"
+  ref_en: 1 Corinthians 10:13
+  text_en: "No temptation has overtaken you that is not common to man. God is faithful, and he will not let you be tempted beyond your ability, but with the temptation he will also provide the way of escape, that you may be able to endure it."
+
+- ref: コリント人への第一の手紙 13章13節
+  text: "このように、いつまでも存続するものは、信仰と希望と愛と、この三つである。このうちで最も大いなるものは、愛である。"
+  ref_en: 1 Corinthians 13:13
+  text_en: "So now faith, hope, and love abide, these three; but the greatest of these is love."
+
+- ref: コリント人への第二の手紙 5章17節
+  text: "だれでもキリストにあるならば、その人は新しく造られた者である。古いものは過ぎ去った、見よ、すべてが新しくなったのである。"
+  ref_en: 2 Corinthians 5:17
+  text_en: "Therefore, if anyone is in Christ, he is a new creation. The old has passed away; behold, the new has come."
+
+- ref: コリント人への第二の手紙 12章9節
+  text: "ところが、主が言われた、「わたしの恵みはあなたに対して十分である。わたしの力は弱いところに完全にあらわれる」。それだから、キリストの力がわたしに宿るように、むしろ、喜んで自分の弱さを誇ろう。"
+  ref_en: 2 Corinthians 12:9
+  text_en: "But he said to me, “My grace is sufficient for you, for my power is made perfect in weakness.” Therefore I will boast all the more gladly of my weaknesses, so that the power of Christ may rest upon me."
+
+- ref: ガラテヤ人への手紙 6章9節
+  text: "わたしたちは、善を行うことに、うみ疲れてはならない。たゆまないでいると、時が来れば刈り取るようになる。"
+  ref_en: Galatians 6:9
+  text_en: "And let us not grow weary of doing good, for in due season we will reap, if we do not give up."
+
+- ref: エペソ人への手紙 2章8節
+  text: "あなたがたの救われたのは、実に、恵みにより、信仰によるのである。それは、あなたがた自身から出たものではなく、神の賜物である。"
+  ref_en: Ephesians 2:8
+  text_en: "For by grace you have been saved through faith. And this is not your own doing; it is the gift of God."
+
+- ref: ピリピ人への手紙 4章4節
+  text: "あなたがたは、主にあっていつも喜びなさい。繰り返して言うが、喜びなさい。"
+  ref_en: Philippians 4:4
+  text_en: "Rejoice in the Lord always; again I will say, rejoice."
+
+- ref: ピリピ人への手紙 4章6節
+  text: "何事も思い煩ってはならない。ただ、事ごとに、感謝をもって祈と願いとをささげ、あなたがたの求めるところを神に申し上げるがよい。"
+  ref_en: Philippians 4:6
+  text_en: "Do not be anxious about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God."
+
+- ref: ピリピ人への手紙 4章13節
+  text: "わたしを強くして下さるかたによって、何事でもすることができる。"
+  ref_en: Philippians 4:13
+  text_en: "I can do all things through him who strengthens me."
+
+- ref: コロサイ人への手紙 3章23節
+  text: "何をするにも、人に対してではなく、主に対してするように、心から働きなさい。"
+  ref_en: Colossians 3:23
+  text_en: "Whatever you do, work heartily, as for the Lord and not for men."
+
+- ref: テサロニケ人への第一の手紙 5章16〜18節
+  text: "いつも喜んでいなさい。絶えず祈りなさい。すべての事について、感謝しなさい。これが、キリスト・イエスにあって、神があなたがたに求めておられることである。"
+  ref_en: 1 Thessalonians 5:16–18
+  text_en: "Rejoice always, pray without ceasing, give thanks in all circumstances; for this is the will of God in Christ Jesus for you."
+
+- ref: ヘブル人への手紙 11章1節
+  text: "さて、信仰とは、望んでいる事がらを確信し、まだ見ていない事実を確認することである。"
+  ref_en: Hebrews 11:1
+  text_en: "Now faith is the assurance of things hoped for, the conviction of things not seen."
+
+- ref: ヘブル人への手紙 13章8節
+  text: "イエス・キリストは、きのうも、きょうも、いつまでも変ることがない。"
+  ref_en: Hebrews 13:8
+  text_en: "Jesus Christ is the same yesterday and today and forever."
+
+- ref: ヤコブの手紙 1章5節
+  text: "あなたがたのうち、知恵に不足している者があれば、その人は、とがめもせずに惜しみなくすべての人に与える神に、願い求めるがよい。そうすれば、与えられるであろう。"
+  ref_en: James 1:5
+  text_en: "If any of you lacks wisdom, let him ask God, who gives generously to all without reproach, and it will be given him."
+
+- ref: ペテロの第一の手紙 5章7節
+  text: "神はあなたがたをかえりみていて下さるのであるから、自分の思いわずらいを、いっさい神にゆだねるがよい。"
+  ref_en: 1 Peter 5:7
+  text_en: "Casting all your anxieties on him, because he cares for you."
+
+- ref: ヨハネの第一の手紙 1章9節
+  text: "もし、わたしたちが自分の罪を告白するならば、神は真実で正しいかたであるから、その罪をゆるし、すべての不義からわたしたちをきよめて下さる。"
+  ref_en: 1 John 1:9
+  text_en: "If we confess our sins, he is faithful and just to forgive us our sins and to cleanse us from all unrighteousness."
+
+- ref: ヨハネの第一の手紙 4章19節
+  text: "わたしたちが愛し合うのは、神がまずわたしたちを愛して下さったからである。"
+  ref_en: 1 John 4:19
+  text_en: "We love because he first loved us."
+
+- ref: ヨハネの黙示録 21章4節
+  text: "人の目から涙を全くぬぐいとって下さる。もはや、死もなく、悲しみも、叫びも、痛みもない。先のものが、すでに過ぎ去ったからである。"
+  ref_en: Revelation 21:4
+  text_en: "He will wipe away every tear from their eyes, and death shall be no more, neither shall there be mourning, nor crying, nor pain anymore, for the former things have passed away."
