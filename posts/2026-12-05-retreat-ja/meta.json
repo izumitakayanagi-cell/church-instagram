@@ -4,6 +4,9 @@
   "time": "20:00",
   "theme": "event",
   "title": "2026 クリスマス修養会",
-  "images": ["image1.jpg"],
-  "published_media_id": null
+  "images": [
+    "image1.jpg"
+  ],
+  "published_media_id": "18152502475647135",
+  "published_at": "2026-12-05T20:00:11+09:00"
 }
