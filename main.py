@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import random
 import shutil
 import subprocess
 import sys
@@ -37,9 +38,11 @@ def load_history() -> list[dict]:
 
 
 def pick_verse(verses: list[dict], history: list[dict], lang: str) -> dict:
-    """この言語で最後に使った日が最も古い（または未使用の）聖句を選ぶ。"""
+    """この言語でまだ使っていない聖句から、ランダムに1つ選ぶ。
+    全部使い終えたら、最後に使った日がいちばん古いものの中からランダムに選ぶ。"""
     last_used = {h["verse_ref"]: h["date"] for h in history if h.get("lang", "ja") == lang}
-    return min(verses, key=lambda v: last_used.get(v["ref"], ""))
+    oldest = min(last_used.get(v["ref"], "") for v in verses)
+    return random.choice([v for v in verses if last_used.get(v["ref"], "") == oldest])
 
 
 def upcoming_events(events: list[dict], post_date: date, days: int = 14) -> list[dict]:
