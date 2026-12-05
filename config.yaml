@@ -25,6 +25,7 @@ schedule:
   # --- 用意済みの画像と文章をそのまま投稿（posts/<folder> の中身を使う） ---
   - { date: "2026-12-05", time: "20:00", lang: ja, theme: event, folder: 2026-12-05-retreat-ja }   # クリスマス修養会の案内
   - { date: "2026-12-05", time: "21:00", lang: en, theme: event, folder: 2026-12-05-retreat-en }
+  - { date: "2026-12-05", time: "21:30", lang: ja, theme: sunday, folder: 2026-12-05-ja }   # 17:00 に投稿できなかった分
 
 # ===== 言語ごとの設定 =====
 languages:

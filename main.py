@@ -325,6 +325,7 @@ def _publish_slot(t: datetime, s: dict) -> None:
     for attempt in range(1, 4):
         try:
             _sync()
+            _restart_if_code_changed()  # 投稿直前にプログラムが更新されていたら、新しいプログラムでやり直す
             if _is_published(d, lang, folder):
                 print(f"{d} {lang} は投稿済みです。")
                 return
@@ -350,14 +351,44 @@ def cmd_upcoming() -> None:
     print(f"count={len(slots)}")
 
 
+def _code_fingerprint() -> str:
+    """プログラム（main.py と autopost/）の中身の指紋。待機中に書き換わったかを調べるため。"""
+    import glob
+    import hashlib
+    h = hashlib.sha256()
+    for path in sorted([os.path.join(ROOT, "main.py")] + glob.glob(os.path.join(ROOT, "autopost", "*.py"))):
+        with open(path, "rb") as f:
+            h.update(path.encode() + f.read())
+    return h.hexdigest()
+
+
+def _restart_scheduler(start: datetime) -> None:
+    """待機中にプログラムが更新されたので、新しいプログラムで待機をやり直す（古いプログラムと新しい予定表が混ざらないように）。"""
+    print("プログラムが更新されたため、新しいプログラムで待機をやり直します。", flush=True)
+    os.environ["SCHEDULER_START"] = start.isoformat()
+    os.execv(sys.executable, [sys.executable, "-u", os.path.join(ROOT, "main.py"), "scheduler"])
+
+
+_SCHED_START: datetime | None = None
+_SCHED_CODE: str | None = None
+
+
+def _restart_if_code_changed() -> None:
+    if _SCHED_CODE and _code_fingerprint() != _SCHED_CODE:
+        _restart_scheduler(_SCHED_START)
+
+
 def cmd_scheduler() -> None:
-    config = load_yaml("config.yaml")
-    start = _now()
+    start = datetime.fromisoformat(os.environ["SCHEDULER_START"]) if os.environ.get("SCHEDULER_START") else _now()
     st = _selftest()
     deadline = start + (timedelta(minutes=st["budget_min"]) if st and st.get("budget_min") else JOB_BUDGET)
     handled: set[tuple[str, str, str]] = set()
+    global _SCHED_START, _SCHED_CODE
+    _SCHED_START, _SCHED_CODE = start, _code_fingerprint()
     while True:
         _sync()
+        _restart_if_code_changed()
+        config = load_yaml("config.yaml")  # 予定表は毎回読み直す（待機中に追加された予定も拾う）
         slots = [(t, s) for t, s in upcoming_slots(config, _now())
                  if (t.date().isoformat(), s["lang"], s.get("folder", "")) not in handled]
         if not slots:
